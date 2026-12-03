@@ -77,6 +77,30 @@
                         <Button Content="{DynamicResource Btn_Aussondern}" Command="{Binding AussondernCommand}"
                                 Padding="12,4"/>
                     </StackPanel>
+                    <Expander Header="{DynamicResource Group_PoolVorschlag}" Margin="0,0,0,8">
+                        <StackPanel Margin="0,4,0,0">
+                            <ComboBox ItemsSource="{Binding Typen}" SelectedItem="{Binding VorschlagTyp}"
+                                      DisplayMemberPath="Bezeichnung" Margin="0,0,0,4"/>
+                            <ListBox ItemsSource="{Binding Vorschlaege}" SelectedItem="{Binding SelectedVorschlag}"
+                                     Height="60" Margin="0,0,0,4">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock>
+                                            <Run Text="{Binding Inventarnummer, Mode=OneWay}"/>
+                                            <Run Text="–"/>
+                                            <Run Text="{Binding Groesse, Mode=OneWay}"/>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="{DynamicResource Btn_VorschlagSuchen}"
+                                        Command="{Binding VorschlaegeSuchenCommand}" Padding="12,4" Margin="0,0,8,0"/>
+                                <Button Content="{DynamicResource Btn_VorschlagAusgeben}"
+                                        Command="{Binding VorschlagAusgebenCommand}" Padding="12,4"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Expander>
                     <TextBlock Text="{DynamicResource Col_Wartungsart}"/>
                     <ComboBox ItemsSource="{Binding Wartungsarten}" SelectedItem="{Binding SelectedWartungsart}"
                               DisplayMemberPath="Name" Margin="0,0,0,4"/>

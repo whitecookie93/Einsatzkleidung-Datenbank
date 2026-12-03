@@ -52,6 +52,16 @@ public partial class ArtikelViewModel(
     [ObservableProperty]
     private Wartungsart? _selectedWartungsart;
 
+    // Vorschlag aus dem Pool
+    [ObservableProperty]
+    private Artikeltyp? _vorschlagTyp;
+
+    [ObservableProperty]
+    private ArtikelAnsicht? _selectedVorschlag;
+
+    /// <summary>Freie Pool-Artikel, passende Größe der gewählten Person zuerst.</summary>
+    public ObservableCollection<ArtikelAnsicht> Vorschlaege { get; } = [];
+
     public ObservableCollection<ArtikelAnsicht> Artikel { get; } = [];
 
     public ObservableCollection<Auswahl> FilterEinheiten { get; } = [];
@@ -166,6 +176,32 @@ public partial class ArtikelViewModel(
             throw new InvalidOperationException(LocalizationManager.Get("Fehler_PersonWaehlen"));
 
         await ausgabe.AusgebenAsync(gewaehlt.Id, SelectedPerson.Id);
+        await LadenAsync();
+    });
+
+    [RelayCommand]
+    private Task VorschlaegeSuchenAsync() => AusfuehrenAsync(async () =>
+    {
+        if (SelectedPerson is null)
+            throw new InvalidOperationException(LocalizationManager.Get("Fehler_PersonWaehlen"));
+        if (VorschlagTyp is null)
+            throw new InvalidOperationException(LocalizationManager.Get("Fehler_TypWaehlen"));
+
+        Fuellen(Vorschlaege, await ausgabe.GetPassendePoolArtikelAsync(SelectedPerson.Id, VorschlagTyp.Id));
+        if (Vorschlaege.Count == 0)
+            Meldung = LocalizationManager.Get("Status_KeinVorschlag");
+    });
+
+    [RelayCommand]
+    private Task VorschlagAusgebenAsync() => AusfuehrenAsync(async () =>
+    {
+        if (SelectedPerson is null)
+            throw new InvalidOperationException(LocalizationManager.Get("Fehler_PersonWaehlen"));
+        if (SelectedVorschlag is null)
+            throw new InvalidOperationException(LocalizationManager.Get("Fehler_VorschlagWaehlen"));
+
+        await ausgabe.AusgebenAsync(SelectedVorschlag.Id, SelectedPerson.Id);
+        Vorschlaege.Clear();
         await LadenAsync();
     });
 

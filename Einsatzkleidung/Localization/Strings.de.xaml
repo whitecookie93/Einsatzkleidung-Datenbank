@@ -51,6 +51,12 @@
     <sys:String x:Key="Btn_WartungStarten">In die Wäsche/Wartung</sys:String>
     <sys:String x:Key="Btn_WartungAbschliessen">Wartung abschließen</sys:String>
 
+    <sys:String x:Key="Group_PoolVorschlag">Passenden Pool-Artikel für die Person suchen</sys:String>
+    <sys:String x:Key="Btn_VorschlagSuchen">Suchen</sys:String>
+    <sys:String x:Key="Btn_VorschlagAusgeben">Gewählten ausgeben</sys:String>
+    <sys:String x:Key="Status_KeinVorschlag">Kein freier Pool-Artikel dieses Typs gefunden.</sys:String>
+    <sys:String x:Key="Fehler_VorschlagWaehlen">Bitte zuerst einen Vorschlag auswählen.</sys:String>
+
     <!-- Personen -->
     <sys:String x:Key="Group_NeuePerson">Neue Person</sys:String>
     <sys:String x:Key="Group_Groessen">Kleidergrößen der gewählten Person</sys:String>
