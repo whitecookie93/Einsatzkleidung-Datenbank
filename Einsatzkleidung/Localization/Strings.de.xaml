@@ -1,0 +1,79 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- MainWindow -->
+    <sys:String x:Key="App_Titel">Einsatzkleidung-Datenbank</sys:String>
+    <sys:String x:Key="Tab_Wartung">Wartung</sys:String>
+    <sys:String x:Key="Tab_Artikel">Artikel</sys:String>
+    <sys:String x:Key="Tab_Personen">Personen</sys:String>
+    <sys:String x:Key="Tab_Stammdaten">Stammdaten</sys:String>
+
+    <!-- Allgemein -->
+    <sys:String x:Key="Filter_Alle">Alle</sys:String>
+    <sys:String x:Key="Label_Einheit">Einheit</sys:String>
+    <sys:String x:Key="Label_Artikeltyp">Artikeltyp</sys:String>
+    <sys:String x:Key="Btn_Aktualisieren">Aktualisieren</sys:String>
+    <sys:String x:Key="Btn_Anlegen">Anlegen</sys:String>
+    <sys:String x:Key="Btn_Speichern">Speichern</sys:String>
+    <sys:String x:Key="Status_Gespeichert">Gespeichert.</sys:String>
+
+    <!-- Spalten -->
+    <sys:String x:Key="Col_Inventarnummer">Inventarnummer</sys:String>
+    <sys:String x:Key="Col_Artikeltyp">Artikeltyp</sys:String>
+    <sys:String x:Key="Col_Groesse">Größe</sys:String>
+    <sys:String x:Key="Col_Besitzmodus">Besitzmodus</sys:String>
+    <sys:String x:Key="Col_Zustand">Zustand</sys:String>
+    <sys:String x:Key="Col_Person">Person</sys:String>
+    <sys:String x:Key="Col_Personalnummer">Personalnummer</sys:String>
+    <sys:String x:Key="Col_Einheit">Einheit</sys:String>
+    <sys:String x:Key="Col_InWartung">In Wartung</sys:String>
+    <sys:String x:Key="Col_Wartungsart">Wartungsart</sys:String>
+    <sys:String x:Key="Col_FaelligAm">Fällig am</sys:String>
+    <sys:String x:Key="Col_Status">Status</sys:String>
+    <sys:String x:Key="Col_Von">Von</sys:String>
+    <sys:String x:Key="Col_Bis">Bis</sys:String>
+    <sys:String x:Key="Col_IntervallMonate">Intervall (Monate)</sys:String>
+
+    <!-- Wartung / Dashboard -->
+    <sys:String x:Key="Dashboard_Ueberfaellig">überfällig</sys:String>
+    <sys:String x:Key="Dashboard_BaldFaellig">bald fällig</sys:String>
+    <sys:String x:Key="Status_Ueberfaellig">Überfällig</sys:String>
+    <sys:String x:Key="Status_BaldFaellig">Bald fällig</sys:String>
+
+    <!-- Artikel -->
+    <sys:String x:Key="Group_NeuerArtikel">Neuer Artikel</sys:String>
+    <sys:String x:Key="Group_Aktionen">Aktionen für gewählten Artikel</sys:String>
+    <sys:String x:Key="Group_Historie">Ausgabe-Historie</sys:String>
+    <sys:String x:Key="Btn_Ausgeben">Ausgeben</sys:String>
+    <sys:String x:Key="Btn_Zuruecknehmen">Zurücknehmen</sys:String>
+    <sys:String x:Key="Btn_Aussondern">Aussondern</sys:String>
+    <sys:String x:Key="Btn_WartungStarten">In die Wäsche/Wartung</sys:String>
+    <sys:String x:Key="Btn_WartungAbschliessen">Wartung abschließen</sys:String>
+
+    <!-- Personen -->
+    <sys:String x:Key="Group_NeuePerson">Neue Person</sys:String>
+    <sys:String x:Key="Group_Groessen">Kleidergrößen der gewählten Person</sys:String>
+    <sys:String x:Key="Btn_Deaktivieren">Deaktivieren</sys:String>
+
+    <!-- Stammdaten -->
+    <sys:String x:Key="Group_Einheiten">Einheiten</sys:String>
+    <sys:String x:Key="Group_Kategorien">Kategorien</sys:String>
+    <sys:String x:Key="Group_Artikeltypen">Artikeltypen</sys:String>
+    <sys:String x:Key="Group_GroessenListe">Größenliste des gewählten Typs</sys:String>
+    <sys:String x:Key="Group_Wartungsarten">Wartungsarten</sys:String>
+    <sys:String x:Key="Group_Wartungsplaene">Wartungspläne</sys:String>
+    <sys:String x:Key="Btn_PlanSetzen">Plan setzen</sys:String>
+    <sys:String x:Key="Hinweis_TypKategorie">Neuer Typ gehört zur Kategorie, die rechts oben gewählt ist.</sys:String>
+    <sys:String x:Key="Hinweis_GroesseTyp">Neue Größen gehören zum links gewählten Artikeltyp.</sys:String>
+    <sys:String x:Key="Hinweis_Plan">Gewählter Artikeltyp und gewählte Wartungsart, Intervall in Monaten.</sys:String>
+
+    <!-- Fehlermeldungen -->
+    <sys:String x:Key="Fehler_Duplikat">Dieser Eintrag existiert bereits.</sys:String>
+    <sys:String x:Key="Fehler_ArtikelWaehlen">Bitte zuerst einen Artikel auswählen.</sys:String>
+    <sys:String x:Key="Fehler_PersonWaehlen">Bitte zuerst eine Person auswählen.</sys:String>
+    <sys:String x:Key="Fehler_EinheitWaehlen">Bitte zuerst eine Einheit auswählen.</sys:String>
+    <sys:String x:Key="Fehler_TypWaehlen">Bitte zuerst einen Artikeltyp auswählen.</sys:String>
+    <sys:String x:Key="Fehler_KategorieWaehlen">Bitte zuerst eine Kategorie auswählen.</sys:String>
+    <sys:String x:Key="Fehler_WartungsartWaehlen">Bitte zuerst eine Wartungsart auswählen.</sys:String>
+</ResourceDictionary>

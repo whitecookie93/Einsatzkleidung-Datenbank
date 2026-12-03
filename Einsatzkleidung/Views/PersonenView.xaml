@@ -1,0 +1,88 @@
+<UserControl x:Class="Einsatzkleidung.Views.PersonenView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Einsatzkleidung.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:PersonenViewModel}">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Row="0" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBlock Text="{DynamicResource Label_Einheit}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <ComboBox ItemsSource="{Binding FilterEinheiten}" SelectedItem="{Binding FilterEinheit}"
+                      DisplayMemberPath="Name" MinWidth="180"/>
+        </StackPanel>
+
+        <!-- Personen und Neuanlage -->
+        <Grid Grid.Row="1" Grid.Column="0" Margin="0,0,8,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <DataGrid ItemsSource="{Binding Personen}" SelectedItem="{Binding SelectedPerson}"
+                      AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                      HeadersVisibility="Column" GridLinesVisibility="Horizontal" CanUserAddRows="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="{DynamicResource Col_Person}" Binding="{Binding Name}" Width="*"/>
+                    <DataGridTextColumn Header="{DynamicResource Col_Personalnummer}" Binding="{Binding Personalnummer}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <GroupBox Grid.Row="1" Header="{DynamicResource Group_NeuePerson}" Margin="0,8,0,0" Padding="8">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Label_Einheit}"/>
+                    <ComboBox ItemsSource="{Binding Einheiten}" SelectedItem="{Binding NeuEinheit}"
+                              DisplayMemberPath="Name" Margin="0,0,0,4"/>
+                    <TextBlock Text="{DynamicResource Col_Person}"/>
+                    <TextBox Text="{Binding NeuName, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,4"/>
+                    <TextBlock Text="{DynamicResource Col_Personalnummer}"/>
+                    <TextBox Text="{Binding NeuPersonalnummer, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="{DynamicResource Btn_Anlegen}" Command="{Binding AnlegenCommand}"
+                                Padding="12,4" Margin="0,0,8,0"/>
+                        <Button Content="{DynamicResource Btn_Deaktivieren}" Command="{Binding DeaktivierenCommand}"
+                                Padding="12,4"/>
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+        </Grid>
+
+        <!-- Größen der gewählten Person -->
+        <GroupBox Grid.Row="1" Grid.Column="1" Header="{DynamicResource Group_Groessen}" Padding="8">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <DataGrid ItemsSource="{Binding Groessen}" AutoGenerateColumns="False" HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal" CanUserAddRows="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="{DynamicResource Col_Artikeltyp}" Binding="{Binding Typ.Bezeichnung}"
+                                            IsReadOnly="True" Width="*"/>
+                        <DataGridTemplateColumn Header="{DynamicResource Col_Groesse}" Width="140">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <ComboBox ItemsSource="{Binding Groessen}" SelectedItem="{Binding SelectedGroesse, UpdateSourceTrigger=PropertyChanged}"
+                                              DisplayMemberPath="Wert"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <Button Grid.Row="1" Content="{DynamicResource Btn_Speichern}" Command="{Binding GroessenSpeichernCommand}"
+                        Padding="12,4" Margin="0,8,0,0" HorizontalAlignment="Left"/>
+            </Grid>
+        </GroupBox>
+
+        <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding Meldung}" Foreground="#B91C1C" Margin="0,8,0,0"/>
+    </Grid>
+</UserControl>

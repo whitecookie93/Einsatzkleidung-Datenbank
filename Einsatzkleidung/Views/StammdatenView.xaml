@@ -1,0 +1,111 @@
+<UserControl x:Class="Einsatzkleidung.Views.StammdatenView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Einsatzkleidung.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:StammdatenViewModel}">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <UniformGrid Columns="2">
+                <!-- Einheiten -->
+                <GroupBox Header="{DynamicResource Group_Einheiten}" Margin="0,0,8,8" Padding="8">
+                    <StackPanel>
+                        <ListBox ItemsSource="{Binding Einheiten}" DisplayMemberPath="Name" Height="90"/>
+                        <DockPanel Margin="0,6,0,0">
+                            <Button DockPanel.Dock="Right" Content="{DynamicResource Btn_Anlegen}"
+                                    Command="{Binding EinheitAnlegenCommand}" Padding="12,2" Margin="6,0,0,0"/>
+                            <TextBox Text="{Binding NeueEinheit, UpdateSourceTrigger=PropertyChanged}"/>
+                        </DockPanel>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Kategorien -->
+                <GroupBox Header="{DynamicResource Group_Kategorien}" Margin="0,0,0,8" Padding="8">
+                    <StackPanel>
+                        <ListBox ItemsSource="{Binding Kategorien}" SelectedItem="{Binding SelectedKategorie}"
+                                 DisplayMemberPath="Name" Height="90"/>
+                        <DockPanel Margin="0,6,0,0">
+                            <Button DockPanel.Dock="Right" Content="{DynamicResource Btn_Anlegen}"
+                                    Command="{Binding KategorieAnlegenCommand}" Padding="12,2" Margin="6,0,0,0"/>
+                            <TextBox Text="{Binding NeueKategorie, UpdateSourceTrigger=PropertyChanged}"/>
+                        </DockPanel>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Artikeltypen (Kategorie links wählen) -->
+                <GroupBox Header="{DynamicResource Group_Artikeltypen}" Margin="0,0,8,8" Padding="8">
+                    <StackPanel>
+                        <ListBox ItemsSource="{Binding Typen}" SelectedItem="{Binding SelectedTyp}"
+                                 DisplayMemberPath="Bezeichnung" Height="90"/>
+                        <DockPanel Margin="0,6,0,0">
+                            <Button DockPanel.Dock="Right" Content="{DynamicResource Btn_Anlegen}"
+                                    Command="{Binding TypAnlegenCommand}" Padding="12,2" Margin="6,0,0,0"/>
+                            <TextBox Text="{Binding NeuerTyp, UpdateSourceTrigger=PropertyChanged}"/>
+                        </DockPanel>
+                        <TextBlock Text="{DynamicResource Hinweis_TypKategorie}" Foreground="Gray" Margin="0,4,0,0"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Größenliste des gewählten Typs -->
+                <GroupBox Header="{DynamicResource Group_GroessenListe}" Margin="0,0,0,8" Padding="8">
+                    <StackPanel>
+                        <ListBox ItemsSource="{Binding Groessen}" DisplayMemberPath="Wert" Height="90"/>
+                        <DockPanel Margin="0,6,0,0">
+                            <Button DockPanel.Dock="Right" Content="{DynamicResource Btn_Anlegen}"
+                                    Command="{Binding GroesseAnlegenCommand}" Padding="12,2" Margin="6,0,0,0"/>
+                            <TextBox Text="{Binding NeueGroesse, UpdateSourceTrigger=PropertyChanged}"/>
+                        </DockPanel>
+                        <TextBlock Text="{DynamicResource Hinweis_GroesseTyp}" Foreground="Gray" Margin="0,4,0,0"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Wartungsarten -->
+                <GroupBox Header="{DynamicResource Group_Wartungsarten}" Margin="0,0,8,8" Padding="8">
+                    <StackPanel>
+                        <ListBox ItemsSource="{Binding Wartungsarten}" SelectedItem="{Binding SelectedWartungsart}"
+                                 DisplayMemberPath="Name" Height="90"/>
+                        <DockPanel Margin="0,6,0,0">
+                            <Button DockPanel.Dock="Right" Content="{DynamicResource Btn_Anlegen}"
+                                    Command="{Binding WartungsartAnlegenCommand}" Padding="12,2" Margin="6,0,0,0"/>
+                            <TextBox Text="{Binding NeueWartungsart, UpdateSourceTrigger=PropertyChanged}"/>
+                        </DockPanel>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Wartungspläne -->
+                <GroupBox Header="{DynamicResource Group_Wartungsplaene}" Margin="0,0,0,8" Padding="8">
+                    <StackPanel>
+                        <DataGrid ItemsSource="{Binding Plaene}" AutoGenerateColumns="False" IsReadOnly="True"
+                                  HeadersVisibility="Column" CanUserAddRows="False" Height="90">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{DynamicResource Col_Artikeltyp}" Binding="{Binding Artikeltyp}"/>
+                                <DataGridTextColumn Header="{DynamicResource Col_Wartungsart}" Binding="{Binding Wartungsart}"/>
+                                <DataGridTextColumn Header="{DynamicResource Col_IntervallMonate}"
+                                                    Binding="{Binding IntervallMonate}"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <DockPanel Margin="0,6,0,0">
+                            <Button DockPanel.Dock="Right" Content="{DynamicResource Btn_PlanSetzen}"
+                                    Command="{Binding PlanSetzenCommand}" Padding="12,2" Margin="6,0,0,0"/>
+                            <TextBox Text="{Binding IntervallMonate, UpdateSourceTrigger=PropertyChanged}" Width="50"
+                                     DockPanel.Dock="Right"/>
+                            <TextBlock Text="{DynamicResource Hinweis_Plan}" Foreground="Gray" TextWrapping="Wrap"
+                                       VerticalAlignment="Center"/>
+                        </DockPanel>
+                    </StackPanel>
+                </GroupBox>
+            </UniformGrid>
+        </ScrollViewer>
+
+        <TextBlock Grid.Row="1" Text="{Binding Meldung}" Foreground="#B91C1C" Margin="0,8,0,0"/>
+    </Grid>
+</UserControl>

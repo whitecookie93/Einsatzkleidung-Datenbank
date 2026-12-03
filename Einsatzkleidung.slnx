@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Einsatzkleidung.Tests/Einsatzkleidung.Tests.csproj" />
+  <Project Path="Einsatzkleidung/Einsatzkleidung.csproj" />
+</Solution>
